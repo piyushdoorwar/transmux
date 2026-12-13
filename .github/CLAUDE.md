@@ -619,9 +619,10 @@ All jobs install .NET 10.0 SDK.
 - Runs same build jobs as `build-artifacts.yml`
 - Additional `github-release` job: attaches all artifacts to a GitHub Release
 
-### `static.yml` — triggered on push to `main`
+### `static.yml` — triggered on push to `main`, after a successful `Release` run, or manual dispatch
 
 - Deploys `/site/` directory to GitHub Pages
+- The deploy step retries once after 30 seconds, because `deploy-pages` occasionally reports "No artifacts named github-pages were found" right after a successful upload
 
 ---
 
